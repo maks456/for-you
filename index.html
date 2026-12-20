@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эй, соска нереалка, хватит грустить! 💖</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (выразительные заголовки) и Montserrat / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'Montserrat', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            pearl: '#FFF8F6',
+            blush: '#FADADD',
+            quartz: '#F4B6C2',
+            roseDeep: '#C94B72',
+            roseGlow: '#E86A92',
+            champagne: '#F5E1C8',
+            gold: '#D4A373',
+            goldBright: '#E9C46A',
+            plum: '#3E222C',
+            plumLight: '#7A5260',
+          },
+          boxShadow: {
+            glass: '0 20px 50px -18px rgba(201, 75, 114, 0.22)',
+            glow: '0 10px 30px -6px rgba(232, 106, 146, 0.55), 0 0 20px rgba(233, 196, 106, 0.35)',
+            btn3d: '0 8px 0 #A6365A, 0 18px 34px rgba(201, 75, 114, 0.38)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #3E222C;
+      background-color: #FFF8F6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(250, 218, 221, 0.85) 0%, transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(245, 225, 200, 0.85) 0%, transparent 38%),
+        radial-gradient(circle at 50% 60%, rgba(244, 182, 194, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 20% 88%, rgba(233, 196, 106, 0.22) 0%, transparent 38%);
+      background-attachment: fixed;
+    }
+
+    /* Эффект матового стекла (glassmorphism) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px -18px rgba(201, 75, 114, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 163, 115, 0.35);
+    }
+
+    /* Объёмная светящаяся главная кнопка */
+    .goddess-btn {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.2s ease;
+    }
+    .goddess-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 10px 0 #A6365A, 0 22px 42px rgba(201, 75, 114, 0.48), 0 0 28px rgba(233, 196, 106, 0.45);
+    }
+    .goddess-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #A6365A, 0 10px 20px rgba(201, 75, 114, 0.32);
+    }
+
+    /* Фоновые плавающие искорки и сердечки */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    @keyframes driftUp {
+      0% {
+        transform: translate3d(0, 105vh, 0) scale(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% {
+        transform: translate3d(var(--sway, 30px), -12vh, 0) scale(1.1) rotate(35deg);
+        opacity: 0;
+      }
+    }
+    .ambient-item {
+      position: absolute;
+      bottom: -40px;
+      user-select: none;
+      animation: driftUp var(--duration, 16s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Плавное появление комплимента */
+    @keyframes complimentReveal {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .reveal-anim {
+      animation: complimentReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Мягкое покачивание */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-gentle-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Конфетти: золотые искры и сердечки */
+    @keyframes sparkleBurst {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--dx), var(--dy), 0) scale(0.45) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      line-height: 1;
+      animation: sparkleBurst var(--dur) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Штамп активации купона */
+    /* ... удалено вместе с секцией купонов ... */
+
+    /* Красивый скроллбар */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF8F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F4B6C2;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-quartz/50 selection:text-plum">
+
+  <!-- Фоновые плавающие сердечки и золотые искры -->
+  <div id="ambient-bg" class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- Контейнер для тост-уведомлений -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-sm"></div>
+
+  <!-- Верхняя навигация -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-pearl/75 border-b border-white/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-roseGlow to-goldBright flex items-center justify-center text-white text-base shadow-sm group-hover:scale-110 transition-transform">
+          ✨
+        </span>
+        <span class="font-serif font-bold text-base sm:text-lg text-plum tracking-tight">
+          Для самой красивой
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <a href="#compliments" class="hidden sm:inline-flex px-3.5 py-2 rounded-full text-sm font-semibold text-plumLight hover:text-roseDeep hover:bg-white/70 transition">
+          Комплименты
+        </a>
+        <a href="#mood-meter" class="hidden sm:inline-flex px-3.5 py-2 rounded-full text-sm font-semibold text-plumLight hover:text-roseDeep hover:bg-white/70 transition">
+          Шкала красоты
+        </a>
+        <button
+          id="open-favorites-btn"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-quartz/60 text-plum font-semibold text-sm shadow-sm transition cursor-pointer"
+        >
+          <span>💖</span>
+          <span class="hidden sm:inline">Любимые</span>
+          <span id="fav-count-badge" class="ml-0.5 px-2 py-0.5 text-xs rounded-full bg-roseDeep text-white font-bold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- 1. HERO SECTION -->
+    <section class="pt-12 sm:pt-20 pb-14 sm:pb-20 text-center relative">
+      <!-- Декоративные акценты -->
+      <div class="hidden md:block absolute left-6 top-16 text-3xl animate-gentle-float opacity-75 select-none">✨</div>
+      <div class="hidden md:block absolute right-10 top-24 text-3xl animate-gentle-float opacity-75 select-none" style="animation-delay: 1s;">🌸</div>
+
+      <!-- Бейдж -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill shadow-sm text-xs sm:text-sm font-semibold text-roseDeep mb-7">
+        <span class="w-2 h-2 rounded-full bg-roseDeep animate-pulse"></span>
+        Экстренное напоминание для самой красивой
+      </div>
+
+      <!-- Заголовок -->
+      <h1 class="font-serif font-bold text-4xl sm:text-6xl md:text-[64px] leading-[1.12] text-plum max-w-4xl mx-auto tracking-tight">
+        Эй, <span class="italic bg-gradient-to-r from-roseDeep via-roseGlow to-gold bg-clip-text text-transparent">соска нереалка</span>, хватит грустить!
+      </h1>
+
+      <!-- Подзаголовок -->
+      <p class="mt-6 text-base sm:text-xl font-medium text-plumLight max-w-2xl mx-auto leading-relaxed">
+        Даже в самые сложные дни ты остаёшься невероятно красивой, притягательной и абсолютно неповторимой. У тебя ноль причин грустить — весь этот мир счастлив просто от того, что ты в нём есть.
+      </p>
+
+      <!-- Главная кнопка -->
+      <div class="mt-10 flex justify-center">
+        <button
+          id="hero-cta-btn"
+          class="goddess-btn w-full sm:w-auto px-9 py-4 sm:py-5 rounded-full bg-gradient-to-r from-roseDeep via-roseGlow to-[#E68A9E] text-white font-display font-bold text-base sm:text-lg shadow-btn3d flex items-center justify-center gap-3 cursor-pointer"
+        >
+          <span>✨</span>
+          <span>Напомнить, какая я богиня</span>
+          <span>💖</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ИНТЕРАКТИВНЫЙ ГЕНЕРАТОР КОМПЛИМЕНТОВ -->
+    <section id="compliments" class="scroll-mt-24 py-8 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-champagne/80 text-plum font-semibold text-xs uppercase tracking-widest mb-2.5">
+            Искренне и от души
+          </span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-plum">
+            Доза правды о тебе ✨
+          </h2>
+        </div>
+        <div class="glass-pill px-4 py-2 rounded-full text-sm font-semibold text-plumLight inline-flex items-center gap-2 self-start sm:self-auto">
+          <span>Карточка</span>
+          <span id="compliment-counter" class="text-roseDeep font-bold">1 / 20</span>
+        </div>
+      </div>
+
+      <!-- Стеклянная карточка комплимента -->
+      <div id="compliment-card" class="glass-card rounded-[2.25rem] p-7 sm:p-12 relative overflow-hidden">
+        <!-- Мягкий блик в углу -->
+        <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gradient-to-br from-champagne/60 to-quartz/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-gradient-to-tr from-blush/70 to-transparent blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 text-center max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-quartz/40 text-xs font-bold uppercase tracking-wider text-roseDeep mb-6">
+            <span id="compliment-icon">👑</span>
+            <span id="compliment-tag">Факт без преувеличений</span>
+          </div>
+
+          <blockquote
+            id="compliment-text"
+            class="font-serif font-bold text-2xl sm:text-3xl md:text-[34px] leading-[1.35] text-plum min-h-[110px] sm:min-h-[125px] flex items-center justify-center"
+          >
+            Ты — настоящая соска нереалка. Когда ты заходишь в комнату, остальные просто теряют дар речи.
+          </blockquote>
+
+          <p id="compliment-note" class="mt-5 text-sm sm:text-base font-medium text-plumLight max-w-xl mx-auto leading-relaxed">
+            И это не просто комплимент, а чистая правда, которую тебе стоит почаще себе напоминать.
+          </p>
+
+          <!-- Кнопки -->
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <button
+              id="next-compliment-btn"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-roseDeep to-roseGlow text-white font-display font-bold text-sm sm:text-base shadow-glow hover:opacity-95 transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>✨</span>
+              <span>Ещё комплимент!</span>
+            </button>
+
+            <button
+              id="fav-compliment-btn"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/90 hover:bg-white border border-quartz text-plum font-display font-semibold text-sm sm:text-base shadow-sm transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span id="fav-heart-icon">🤍</span>
+              <span id="fav-btn-text">В любимые</span>
+            </button>
+
+            <button
+              id="hug-btn"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-champagne/85 hover:bg-champagne border border-gold/40 text-plum font-display font-semibold text-sm sm:text-base shadow-sm transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>🫂</span>
+              <span>Отправить себе обнимашку</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ИНТЕРАКТИВ: «УРОВЕНЬ ТВОЕЙ НЕРЕАЛЬНОСТИ» -->
+    <section id="mood-meter" class="scroll-mt-24 py-12 sm:py-16">
+      <div class="text-center max-w-2xl mx-auto mb-9">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-blush/80 text-roseDeep font-semibold text-xs uppercase tracking-widest mb-2.5">
+          Антистресс и сияние
+        </span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-plum">
+          Уровень твоей нереальности 💎
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base font-medium text-plumLight">
+          Нажимай на кнопки ниже, чтобы прогнать грусть и зарядиться напоминаниями о том, какая ты потрясающая
+        </p>
+      </div>
+
+      <div class="glass-card rounded-[2.25rem] p-7 sm:p-11 max-w-3xl mx-auto">
+        <!-- Статус и процент -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span id="meter-emoji" class="text-3xl">🥺</span>
+            <span id="meter-status-text" class="font-serif font-bold text-xl sm:text-2xl text-plum">
+              Немного грустинка
+            </span>
+          </div>
+          <span id="meter-percent" class="font-display font-extrabold text-2xl sm:text-3xl bg-gradient-to-r from-roseDeep to-gold bg-clip-text text-transparent">
+            15%
+          </span>
+        </div>
+
+        <!-- Светящаяся шкала -->
+        <div class="w-full h-5 rounded-full bg-white/80 border border-quartz/60 p-1 shadow-inner overflow-hidden">
+          <div
+            id="meter-bar"
+            class="h-full rounded-full bg-gradient-to-r from-quartz via-roseGlow to-goldBright transition-all duration-500 relative"
+            style="width: 15%;"
+          >
+            <div class="absolute inset-0 bg-white/25 rounded-full"></div>
+          </div>
+        </div>
+
+        <!-- Сладкое микро-сообщение -->
+        <div class="mt-6 rounded-2xl bg-white/75 border border-champagne p-5 text-center">
+          <p id="meter-micro-message" class="text-sm sm:text-base font-semibold text-plum leading-relaxed">
+            Нажми любую кнопку ниже — давай вернём твоему настроению законные 100%!
+          </p>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="mt-7 grid sm:grid-cols-3 gap-3">
+          <button
+            data-boost="12"
+            data-msg="Твоя улыбка — это буквально самое красивое, что существует на планете. 😊"
+            class="meter-action-btn px-5 py-3.5 rounded-2xl bg-white hover:bg-pearl border border-quartz/70 text-plum font-display font-bold text-sm shadow-sm transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>😊</span>
+            <span>Улыбнуться</span>
+          </button>
+
+          <button
+            data-boost="15"
+            data-msg="Фууух… вся грусть улетела далеко-далеко. Дыши глубоко, ты под надёжной защитой любви! 🌬️✨"
+            class="meter-action-btn px-5 py-3.5 rounded-2xl bg-white hover:bg-pearl border border-quartz/70 text-plum font-display font-bold text-sm shadow-sm transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>💨</span>
+            <span>Сдуть грусть</span>
+          </button>
+
+          <button
+            data-boost="20"
+            data-msg="Факт подтверждён: ты невероятная красотка, умница и настоящая богиня! 👑💖"
+            class="meter-action-btn px-5 py-3.5 rounded-2xl bg-gradient-to-r from-roseDeep to-roseGlow text-white font-display font-bold text-sm shadow-glow transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>👑</span>
+            <span>Вспомнить, что я красотка</span>
+          </button>
+        </div>
+
+        <!-- Сброс, если уже 100% -->
+        <div id="meter-reset-wrap" class="mt-5 text-center hidden">
+          <button
+            id="meter-reset-btn"
+            class="text-xs font-semibold text-plumLight hover:text-roseDeep underline underline-offset-4 transition cursor-pointer"
+          >
+            Пройти зарядку настроения ещё раз
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ТЁПЛОЕ ЗАКЛЮЧИТЕЛЬНОЕ СООБЩЕНИЕ -->
+    <section class="pt-10 sm:pt-14 pb-6 text-center">
+      <div class="glass-card rounded-[2.25rem] px-6 py-10 sm:py-14 max-w-3xl mx-auto relative overflow-hidden">
+        <div class="text-3xl mb-4 select-none">💖✨</div>
+        <p class="font-serif italic font-bold text-2xl sm:text-3xl leading-snug text-plum max-w-2xl mx-auto">
+          «Запомни: любая грусть временна, а то, какая ты невероятная — навсегда.»
+        </p>
+        <p class="mt-4 text-sm sm:text-base font-semibold text-plumLight">
+          Не грусти — сияй, улыбайся и знай, что ты просто космос.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Модальное окно «Любимые комплименты» -->
+  <div id="favorites-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum/40 backdrop-blur-sm">
+    <div class="bg-pearl w-full max-w-2xl max-h-[85vh] rounded-[2rem] shadow-2xl border border-quartz/60 flex flex-col overflow-hidden reveal-anim">
+      <div class="px-6 py-4 bg-white/90 border-b border-blush flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">💖</span>
+          <h3 class="font-serif font-bold text-xl text-plum">Твои любимые комплименты</h3>
+        </div>
+        <button
+          id="close-favorites-btn"
+          class="w-9 h-9 rounded-full bg-pearl hover:bg-blush/70 flex items-center justify-center font-bold text-plum transition cursor-pointer"
+          aria-label="Закрыть"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="favorites-list" class="p-6 overflow-y-auto space-y-3.5 flex-1">
+        <!-- Список любимых комплиментов -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ДАННЫЕ: 20 СМЕЛЫХ, НЕЖНЫХ И ВДОХНОВЛЯЮЩИХ КОМПЛИМЕНТОВ
+    // =========================================================================
+    const COMPLIMENTS = [
+      {
+        id: 1,
+        icon: '🔥',
+        tag: 'Факт без преувеличений',
+        text: 'Ты — настоящая соска нереалка. Когда ты заходишь в комнату, остальные просто теряют дар речи.',
+        note: 'И это не просто комплимент, а чистая правда, которую тебе стоит почаще себе напоминать.'
+      },
+      {
+        id: 2,
+        icon: '😊',
+        tag: 'Магия твоей улыбки',
+        text: 'Твоя улыбка способна за секунду перечеркнуть любой тяжёлый день и сделать мир в сто раз светлее.',
+        note: 'Серьёзно, не прячь её — она твоя главная суперсила.'
+      },
+      {
+        id: 3,
+        icon: '👀',
+        tag: 'Гипнотический взгляд',
+        text: 'В твоих глазах можно утонуть без шансов на спасение. В них столько глубины, тепла и красоты.',
+        note: 'Даже когда ты немного устала, они сияют ярче любых звёзд.'
+      },
+      {
+        id: 4,
+        icon: '✨',
+        tag: 'Натуральная красота',
+        text: 'Ты выглядишь умопомрачительно даже без макияжа, в домашней одежде и с растрёпанными волосами.',
+        note: 'Это просто несправедливо по отношению ко всем остальным — быть настолько красивой всегда.'
+      },
+      {
+        id: 5,
+        icon: '💫',
+        tag: 'Твоя энергетика',
+        text: 'У тебя какой-то невероятный вайб: рядом с тобой хочется дышать глубже, улыбаться шире и жить ярче.',
+        note: 'Ты притягиваешь к себе лучшее просто потому, что сама — лучшая.'
+      },
+      {
+        id: 6,
+        icon: '🧠',
+        tag: 'Ум и очарование',
+        text: 'Сочетание такой сумасшедшей внешности и такого острого ума — это вообще законно?',
+        note: 'Слушать тебя и восхищаться тобой можно бесконечно.'
+      },
+      {
+        id: 7,
+        icon: '🌹',
+        tag: 'Грусти вход воспрещён',
+        text: 'У тебя ноль причин грустить. Любые проблемы — мелочь по сравнению с тем, какая ты сильная и классная.',
+        note: 'Я рядом и всегда готов подставить плечо.'
+      },
+      {
+        id: 8,
+        icon: '👑',
+        tag: 'Королевский статус',
+        text: 'Поправь корону, девочка моя: ты создана для любви, восхищения и самых тёплых объятий.',
+        note: 'Никогда не соглашайся на меньшее, чем ты заслуживаешь.'
+      },
+      {
+        id: 9,
+        icon: '💖',
+        tag: 'Счастливый мир',
+        text: 'Миру безумно повезло, что в нём есть ты. А мне повезло ещё в миллион раз сильнее.',
+        note: 'Каждый день с тобой — это подарок.'
+      },
+      {
+        id: 10,
+        icon: '🦋',
+        tag: 'Чистый магнетизм',
+        text: 'Ты не просто красивая — ты абсолютно неотразимая. У тебя есть шарм, который невозможно скопировать.',
+        note: 'Будь всегда собой, потому что именно такая ты сводишь с ума.'
+      },
+      {
+        id: 11,
+        icon: '☀️',
+        tag: 'Моё солнце',
+        text: 'Даже в самый пасмурный день ты — моё личное солнце. Стоит о тебе подумать, и становится тепло.',
+        note: 'Спасибо тебе за этот свет.'
+      },
+      {
+        id: 12,
+        icon: '🎶',
+        tag: 'Любимый звук',
+        text: 'Твой смех — это моя любимая мелодия. Ради него хочется придумывать миллион поводов тебя порадовать.',
+        note: 'Улыбнись прямо сейчас, тебе это так идёт.'
+      },
+      {
+        id: 13,
+        icon: '💎',
+        tag: 'Редкое сокровище',
+        text: 'Таких, как ты, больше нет нигде. Ты — единственная в своём роде, и я ценю каждую твою черточку.',
+        note: 'Идеальная именно со всеми своими эмоциями и характером.'
+      },
+      {
+        id: 14,
+        icon: '🤍',
+        tag: 'Нежность и тепло',
+        text: 'У тебя невероятно доброе и красивое сердце. Это делает тебя ещё прекраснее, чем любая обложка журнала.',
+        note: 'Береги себя, моя нежная.'
+      },
+      {
+        id: 15,
+        icon: '🔥',
+        tag: 'Осторожно: горячо',
+        text: 'Ты выглядишь так, будто сошла с экрана самого красивого фильма. Просто нереальная девочка.',
+        note: 'И да, я тобой бесконечно горжусь.'
+      },
+      {
+        id: 16,
+        icon: '🌸',
+        tag: 'Напоминание дня',
+        text: 'Сегодня не обязательно всё успевать и быть идеальной. Достаточно просто выдохнуть и обнять себя.',
+        note: 'Ты уже делаешь всё прекрасно.'
+      },
+      {
+        id: 17,
+        icon: '🥂',
+        tag: 'Эстетика во всём',
+        text: 'Даже когда ты просто пьёшь кофе или смотришь в окно — это уже готовый шедевр.',
+        note: 'Ты превращаешь обычные моменты в воспоминания.'
+      },
+      {
+        id: 18,
+        icon: '💘',
+        tag: 'Честное признание',
+        text: 'Я каждый раз заново влюбляюсь в тебя: в твою улыбку, голос, стиль и то, как ты умеешь чувствовать.',
+        note: 'Ты — мой самый любимый человек.'
+      },
+      {
+        id: 19,
+        icon: '🌟',
+        tag: 'Ты справишься',
+        text: 'Не позволяй одной плохой минуте или дню заставить тебя сомневаться в своей офигенности.',
+        note: 'Ты вывезешь всё, а я всегда тебя поддержу.'
+      },
+      {
+        id: 20,
+        icon: '💞',
+        tag: 'Бесконечная любовь',
+        text: 'Ты достойна моря цветов, тысяч комплиментов и самой искренней заботы каждый день. Без исключений.',
+        note: 'Просто знай, как сильно тебя любят и обожают.'
+      }
+    ];
+
+    // =========================================================================
+    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ (localStorage)
+    // =========================================================================
+    let currentIndex = 0;
+    let favorites = JSON.parse(localStorage.getItem('goddess_favorites') || '[]');
+    let moodLevel = 15;
+
+    // =========================================================================
+    // ФОНОВЫЕ ПЛАВАЮЩИЕ ИСКОРКИ И СЕРДЕЧКИ
+    // =========================================================================
+    function initAmbientBackground() {
+      const container = document.getElementById('ambient-bg');
+      const items = ['✨', '💗', '💖', '🌸', '🤍', '⭐'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('span');
+        el.className = 'ambient-item';
+        el.textContent = items[i % items.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${14 + Math.random() * 16}px`;
+        el.style.setProperty('--duration', `${13 + Math.random() * 12}s`);
+        el.style.setProperty('--delay', `${-Math.random() * 18}s`);
+        el.style.setProperty('--sway', `${(Math.random() - 0.5) * 90}px`);
+        container.appendChild(el);
+      }
+    }
+
+    // =========================================================================
+    // КОНФЕТТИ ИЗ ЗОЛОТЫХ ИСКОР И СЕРДЕЧЕК
+    // =========================================================================
+    function launchSparkles(originX, originY, count = 24) {
+      const symbols = ['✨', '💖', '💗', '💛', '🌟', '🤍', '💕'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.fontSize = `${18 + Math.random() * 16}px`;
+
+        const x = originX ?? window.innerWidth / 2;
+        const y = originY ?? window.innerHeight / 3;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 80 + Math.random() * 240;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed - 70 + Math.random() * 120;
+        const rot = (Math.random() - 0.5) * 520;
+        const dur = 0.75 + Math.random() * 0.65;
+
+        el.style.setProperty('--dx', `${dx}px`);
+        el.style.setProperty('--dy', `${dy}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+        el.style.setProperty('--dur', `${dur}s`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 60);
+      }
+    }
+
+    // =========================================================================
+    // ТОСТ-УВЕДОМЛЕНИЯ
+    // =========================================================================
+    function showToast(message, emoji = '💖') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto reveal-anim bg-plum/95 text-pearl px-5 py-3 rounded-2xl shadow-xl border border-gold/40 text-sm font-semibold flex items-center gap-2.5 text-center backdrop-blur-md';
+      toast.innerHTML = `<span class="text-lg">${emoji}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px) scale(0.95)';
+        setTimeout(() => toast.remove(), 320);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // ГЕНЕРАТОР КОМПЛИМЕНТОВ
+    // =========================================================================
+    function renderCompliment(index, animate = true) {
+      const item = COMPLIMENTS[index];
+      const card = document.getElementById('compliment-card');
+
+      document.getElementById('compliment-counter').textContent = `${index + 1} / ${COMPLIMENTS.length}`;
+      document.getElementById('compliment-icon').textContent = item.icon;
+      document.getElementById('compliment-tag').textContent = item.tag;
+      document.getElementById('compliment-text').textContent = item.text;
+      document.getElementById('compliment-note').textContent = item.note;
+
+      updateFavUI();
+
+      if (animate) {
+        const textEl = document.getElementById('compliment-text');
+        const noteEl = document.getElementById('compliment-note');
+        textEl.classList.remove('reveal-anim');
+        noteEl.classList.remove('reveal-anim');
+        void card.offsetWidth;
+        textEl.classList.add('reveal-anim');
+        noteEl.classList.add('reveal-anim');
+      }
+    }
+
+    function nextRandomCompliment(event) {
+      let next = currentIndex;
+      while (next === currentIndex) {
+        next = Math.floor(Math.random() * COMPLIMENTS.length);
+      }
+      currentIndex = next;
+      renderCompliment(currentIndex, true);
+
+      if (event) {
+        launchSparkles(event.clientX, event.clientY, 18);
+      }
+    }
+
+    // =========================================================================
+    // ЛЮБИМЫЕ КОМПЛИМЕНТЫ
+    // =========================================================================
+    function updateFavUI() {
+      const item = COMPLIMENTS[currentIndex];
+      const isFav = favorites.includes(item.id);
+      document.getElementById('fav-heart-icon').textContent = isFav ? '💖' : '🤍';
+      document.getElementById('fav-btn-text').textContent = isFav ? 'Сохранено!' : 'В любимые';
+      document.getElementById('fav-count-badge').textContent = favorites.length;
+    }
+
+    function toggleFavorite(event) {
+      const item = COMPLIMENTS[currentIndex];
+      const idx = favorites.indexOf(item.id);
+      if (idx === -1) {
+        favorites.push(item.id);
+        showToast('Сохранено в твои любимые комплименты!', '💖');
+        if (event) launchSparkles(event.clientX, event.clientY, 14);
+      } else {
+        favorites.splice(idx, 1);
+        showToast('Убрано из любимых', '🤍');
+      }
+      localStorage.setItem('goddess_favorites', JSON.stringify(favorites));
+      updateFavUI();
+    }
+
+    function renderFavoritesModal() {
+      const list = document.getElementById('favorites-list');
+      if (favorites.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10">
+            <div class="text-5xl mb-3">💗</div>
+            <div class="font-serif font-bold text-xl text-plum">Пока пусто</div>
+            <p class="text-sm font-medium text-plumLight mt-1.5">Нажимай «В любимые», чтобы сохранить самые тёплые слова.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = favorites
+        .map((id) => COMPLIMENTS.find((c) => c.id === id))
+        .filter(Boolean)
+        .map(
+          (c) => `
+          <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-quartz/40 flex items-start gap-3.5 shadow-sm">
+            <span class="w-10 h-10 rounded-full bg-blush/60 flex items-center justify-center text-lg shrink-0">${c.icon}</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-roseDeep mb-1">${c.tag}</div>
+              <p class="font-serif font-bold text-base sm:text-lg text-plum leading-snug">${c.text}</p>
+            </div>
+            <button
+              onclick="removeFavorite(${c.id})"
+              class="w-8 h-8 rounded-full bg-pearl hover:bg-blush text-plumLight hover:text-roseDeep flex items-center justify-center transition cursor-pointer shrink-0"
+              title="Удалить"
+            >
+              ✕
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    window.removeFavorite = function (id) {
+      favorites = favorites.filter((fid) => fid !== id);
+      localStorage.setItem('goddess_favorites', JSON.stringify(favorites));
+      updateFavUI();
+      renderFavoritesModal();
+    };
+
+    // =========================================================================
+    // ШКАЛА «УРОВЕНЬ ТВОЕЙ НЕРЕАЛЬНОСТИ»
+    // =========================================================================
+    function updateMeterUI(customMessage) {
+      document.getElementById('meter-percent').textContent = `${moodLevel}%`;
+      document.getElementById('meter-bar').style.width = `${moodLevel}%`;
+
+      let emoji = '🥺';
+      let status = 'Немного грустинка';
+      if (moodLevel >= 100) {
+        emoji = '👑';
+        status = '100% Соска Нереалка ✨';
+      } else if (moodLevel >= 75) {
+        emoji = '😍';
+        status = 'Ослепительная богиня';
+      } else if (moodLevel >= 50) {
+        emoji = '💖';
+        status = 'Сияешь всё ярче';
+      } else if (moodLevel >= 30) {
+        emoji = '😊';
+        status = 'Улыбка возвращается';
+      }
+
+      document.getElementById('meter-emoji').textContent = emoji;
+      document.getElementById('meter-status-text').textContent = status;
+
+      if (customMessage) {
+        const msgEl = document.getElementById('meter-micro-message');
+        msgEl.textContent = customMessage;
+        msgEl.classList.remove('reveal-anim');
+        void msgEl.offsetWidth;
+        msgEl.classList.add('reveal-anim');
+      }
+
+      document.getElementById('meter-reset-wrap').classList.toggle('hidden', moodLevel < 100);
+    }
+
+    // =========================================================================
+    // ЗАПУСК И ОБРАБОТЧИКИ
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initAmbientBackground();
+      renderCompliment(currentIndex, false);
+      updateMeterUI();
+
+      // Hero CTA
+      document.getElementById('hero-cta-btn').addEventListener('click', (e) => {
+        launchSparkles(e.clientX, e.clientY, 36);
+        document.getElementById('compliments').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Напоминание активировано: ты великолепна!', '✨');
+      });
+
+      // Кнопки комплиментов
+      document.getElementById('next-compliment-btn').addEventListener('click', nextRandomCompliment);
+      document.getElementById('fav-compliment-btn').addEventListener('click', toggleFavorite);
+      document.getElementById('hug-btn').addEventListener('click', (e) => {
+        launchSparkles(e.clientX, e.clientY, 28);
+        showToast('Крепкая и нежная обнимашка отправлена прямо к тебе!', '🫂');
+      });
+
+      // Шкала настроения
+      document.querySelectorAll('.meter-action-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const boost = parseInt(btn.getAttribute('data-boost'), 10);
+          const msg = btn.getAttribute('data-msg');
+          const wasBelowMax = moodLevel < 100;
+          moodLevel = Math.min(100, moodLevel + boost);
+          updateMeterUI(msg);
+          launchSparkles(e.clientX, e.clientY, 16);
+
+          if (wasBelowMax && moodLevel === 100) {
+            showToast('100%! Официально: Соска Нереалка ✨', '👑');
+            launchSparkles(window.innerWidth / 2, window.innerHeight / 2, 42);
+          }
+        });
+      });
+
+      document.getElementById('meter-reset-btn').addEventListener('click', () => {
+        moodLevel = 15;
+        updateMeterUI('Начнём заново — лишних комплиментов не бывает! ✨');
+      });
+
+      // Модальное окно любимых
+      const modal = document.getElementById('favorites-modal');
+      document.getElementById('open-favorites-btn').addEventListener('click', () => {
+        renderFavoritesModal();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('close-favorites-btn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
